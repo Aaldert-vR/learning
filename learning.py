@@ -14,8 +14,7 @@ import os
 from tkinter import filedialog
 from tkinter.filedialog import askopenfilename,asksaveasfile
 import keyboard
-f=open("F:/out.txt", "w")
-sys.stdout = f
+
 #from colorama import init
 #from termcolor import colored
 
