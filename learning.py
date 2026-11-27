@@ -1,5 +1,5 @@
 import sys
-version="1.2.0"
+version="1.2.1"
 if len(sys.argv)>1:
   if sys.argv[1]=="--version":
     print(f'learning {version}')
@@ -14,20 +14,27 @@ import os
 from tkinter import filedialog
 from tkinter.filedialog import askopenfilename,asksaveasfile
 import keyboard
-from colorama import init
-from termcolor import colored
+f=open("F:/out.txt", "w")
+sys.stdout = f
+#from colorama import init
+#from termcolor import colored
+
+os.system("")
+
+LINE_UP = "\033[A"
 
 exeFile=__file__
 exeDir=exeFile[0:-len(exeFile.split('\\')[-1])]
 goodOrFalse=[]
 knowAll=False
-init()
+#init()
 
 print(colored(f'learning {version}\nDoor Aaldert van Reenen','green'))
 
 if not (os.path.exists(exeDir+"settings.json")):
   print("Het bestand 'settings.json' is niet gevonden. Druk op een toets om door te gaan.")
   keyboard.read_key()
+  sys.stdout.close()
   sys.exit()
 f_path=""
 fileIsOpen=False
@@ -211,6 +218,7 @@ def execute(command):
         print("'"+r+"' is geen opdracht.")
   elif command == "sluit":
     sys.exit()
+    sys.stdout.close
   
   elif command == "help":
     print("Typ het antwoord op een vraag achter de dubbelepunt(:).")
@@ -247,6 +255,9 @@ while True:
       inp=input("open een bestand\n")
       if inp=="open":
         openFile()
+        break
+      elif inp=="nieuw":
+        newFile()
         break
       elif inp[0:2]=="//":
         execute(inp[2:])
