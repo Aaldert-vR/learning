@@ -1,8 +1,3 @@
-sys
-json
 ramdom
-time
 termcolor
-os
-tkinter
 keyboard
