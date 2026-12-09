@@ -1,3 +1,4 @@
+learning.exe
 learning.py
 import_from_studygo.py
 settings.json
